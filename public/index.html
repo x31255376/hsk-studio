@@ -35,6 +35,10 @@ h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0}
 h2{font-size:1.75rem} h3{font-size:1.15rem}
 p{margin:0;max-width:65ch}
 .han{font-family:var(--han)}
+.byline{font-size:.95rem;color:var(--muted);margin-bottom:10px}.byline b{color:var(--ink);font-weight:600}
+.fb-link{color:var(--jade);font-weight:600;text-decoration:none}.fb-link:hover{text-decoration:underline}
+.fb-btn{display:inline-block;margin-left:10px;padding:6px 14px;border-radius:999px;background:#1877f2;color:#fff;font-weight:600;text-decoration:none;font-size:.9rem}
+footer .byline{margin-bottom:14px}
 .eyebrow{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
 button{font:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--jade);outline-offset:2px}
@@ -254,6 +258,7 @@ footer{padding-block:32px 48px;color:var(--muted);font-size:.85rem}
 <body>
 <header class="wrap hero">
   <div>
+    <p class="byline">by <b lang="zh">你好 謝謝 土豆</b><a class="fb-link" data-fb hidden target="_blank" rel="noopener"> · Follow us on Facebook</a></p>
     <div class="eyebrow">Hanyu Shuiping Kaoshi · 汉语水平考试</div>
     <h1>Prepare for the HSK and HSKK, explained in English.</h1>
     <p>The HSK is the official Chinese proficiency test for non-native speakers, used for university admission, scholarships and work in China. The HSKK is its speaking test. Find your level, learn the words, and rehearse the speaking tasks out loud.</p>
@@ -441,7 +446,7 @@ footer{padding-block:32px 48px;color:var(--muted);font-size:.85rem}
   </section>
 </main>
 
-<footer class="wrap">Model audio is a natural neural voice recorded for every word and sentence; if a clip is missing, your device's built-in voice is used instead. Tone checks run entirely on your device: your recording is analysed in the browser and never uploaded. Where your browser offers speech recognition, it also checks which characters were understood. Word list: HSK 3.0 syllabus via the open-source complete-hsk-vocabulary project (MIT), definitions from CC-CEDICT. Pictures: Twemoji by Twitter, Inc. and other contributors, licensed CC-BY 4.0. Exam formats vary by test centre; confirm on chinesetest.cn. Practice sentences are original.</footer>
+<footer class="wrap"><p class="byline">Made by <b lang="zh">你好 謝謝 土豆</b>, a Facebook page for learning Mandarin.<a class="fb-btn" data-fb hidden target="_blank" rel="noopener">Follow on Facebook</a></p>Model audio is a natural neural voice recorded for every word and sentence; if a clip is missing, your device's built-in voice is used instead. Tone checks run entirely on your device: your recording is analysed in the browser and never uploaded. Where your browser offers speech recognition, it also checks which characters were understood. Word list: HSK 3.0 syllabus via the open-source complete-hsk-vocabulary project (MIT), definitions from CC-CEDICT. Pictures: Twemoji by Twitter, Inc. and other contributors, licensed CC-BY 4.0. Exam formats vary by test centre; confirm on chinesetest.cn. Practice sentences are original.</footer>
 
 <div class="jump" id="jump">
   <button type="button" id="jumpTop" aria-label="Back to top" hidden>↑</button>
@@ -481,6 +486,11 @@ footer{padding-block:32px 48px;color:var(--muted);font-size:.85rem}
   function upd(){const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;top.hidden=y<400;bot.hidden=y>max-200;
     const sheet=document.getElementById('practice');box.hidden=!!(sheet&&!sheet.hidden)}
   addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);setInterval(upd,800);upd()})();
+</script>
+<script>
+/* Facebook page link: set FB_URL to the page address and the links appear */
+const FB_URL='';
+if(FB_URL)document.querySelectorAll('[data-fb]').forEach(a=>{a.href=FB_URL;a.hidden=false});
 </script>
 <script src="audio.js"></script>
 <script src="progress.js"></script>
